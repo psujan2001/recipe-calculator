@@ -1,46 +1,178 @@
+/*
+========================================
+RECIPE DATA
+========================================
+
+All ingredient quantities are based on 1 kg.
+
+For example:
+
+If Salt = 15 g
+
+1 kg  = 15 g
+2 kg  = 30 g
+5 kg  = 75 g
+10 kg = 150 g
+*/
+
+
 const recipes = {
 
-    chickenCurry: {
 
-        name: "Chicken Curry",
+    // ========================================
+    // KAFTA
+    // Base = 1 kg Kafta
+    // ========================================
 
-        description: "Ingredients based on 1 kg of chicken",
+    kafta: {
+
+        name: "Kafta",
+
+        description:
+            "Ingredients based on 1 kg of Kafta",
 
         ingredients: [
 
             {
+                name: "Onion",
+
+                amount: 160,
+
+                unit: "g"
+            },
+
+
+            {
+                name: "Parsley",
+
+                amount: 50,
+
+                unit: "g"
+            },
+
+
+            {
                 name: "Salt",
+
                 amount: 15,
+
                 unit: "g"
             },
 
+
             {
-                name: "Turmeric",
-                amount: 3,
+                name: "Black Pepper & 5 Spices",
+
+                amount: 2,
+
+                unit: "g"
+            }
+
+        ]
+
+    },
+
+
+    // ========================================
+    // MOHAMMARA
+    // Base = 1 kg Roasted Bell Pepper
+    // ========================================
+
+    mohammara: {
+
+        name: "Mohammara",
+
+        description:
+            "Ingredients based on 1 kg of Roasted Bell Pepper",
+
+        ingredients: [
+
+            {
+                name: "Roasted Bell Pepper",
+
+                amount: 1000,
+
                 unit: "g"
             },
 
+
             {
-                name: "Cumin",
-                amount: 4,
+                name: "Walnut",
+
+                amount: 150,
+
                 unit: "g"
             },
 
+
             {
-                name: "Coriander Powder",
-                amount: 6,
+                name: "Bread Crumbs",
+
+                amount: 300,
+
                 unit: "g"
             },
+
+
+            {
+                name: "Olive Oil",
+
+                amount: 85,
+
+                unit: "g"
+            },
+
+
+            {
+                name: "Salt",
+
+                amount: 15,
+
+                unit: "g"
+            },
+
+
+            {
+                name: "Pepper Paste",
+
+                amount: 250,
+
+                unit: "g"
+            },
+
 
             {
                 name: "Chilli Powder",
+
                 amount: 5,
+
                 unit: "g"
             },
 
+
             {
-                name: "Garam Masala",
-                amount: 3,
+                name: "Roasted Pepper Juice",
+
+                amount: 250,
+
+                unit: "g"
+            },
+
+
+            {
+                name: "Molasses",
+
+                amount: 25,
+
+                unit: "g"
+            },
+
+
+            {
+                name: "Chopped Walnut",
+
+                amount: 100,
+
                 unit: "g"
             }
 
@@ -51,83 +183,164 @@ const recipes = {
 };
 
 
+
+// ========================================
+// CALCULATE RECIPE
+// ========================================
+
 function calculateRecipe() {
 
-    const recipeId = document.getElementById("recipe").value;
 
-    const quantity = parseFloat(
-        document.getElementById("quantity").value
-    );
+    // Get selected recipe
 
-    const results = document.getElementById("results");
+    const recipeId =
+        document.getElementById("recipe").value;
+
+
+    // Get quantity
+
+    const quantity =
+        parseFloat(
+            document.getElementById("quantity").value
+        );
+
+
+    // Get HTML elements
+
+    const results =
+        document.getElementById("results");
+
 
     const description =
-        document.getElementById("recipeDescription");
+        document.getElementById(
+            "recipeDescription"
+        );
 
 
-    if (!quantity || quantity <= 0) {
+    // Clear old results
 
-        alert("Please enter a valid quantity.");
+    results.innerHTML = "";
+
+
+    // Check quantity
+
+    if (
+        isNaN(quantity) ||
+        quantity <= 0
+    ) {
+
+        description.textContent =
+            "Please enter a valid quantity.";
 
         return;
 
     }
 
 
-    const recipe = recipes[recipeId];
+    // Get selected recipe
 
+    const recipe =
+        recipes[recipeId];
+
+
+    // Show recipe information
 
     description.textContent =
         `${recipe.name} - ${quantity} kg`;
 
 
-    results.innerHTML = "";
+    // Calculate each ingredient
+
+    recipe.ingredients.forEach(
+        ingredient => {
 
 
-    recipe.ingredients.forEach(ingredient => {
+            /*
+            Formula:
 
-        const requiredAmount =
-            ingredient.amount * quantity;
+            Amount per 1 kg × required kg
 
+            Example:
 
-        const row = document.createElement("div");
+            Salt = 15 g per kg
 
-        row.className = "ingredient";
+            5 kg:
 
-
-        row.innerHTML = `
-
-            <span class="ingredient-name">
-                ${ingredient.name}
-            </span>
-
-            <span class="ingredient-amount">
-                ${formatAmount(requiredAmount)}
-                ${ingredient.unit}
-            </span>
-
-        `;
+            15 × 5 = 75 g
+            */
 
 
-        results.appendChild(row);
+            const requiredAmount =
+                ingredient.amount * quantity;
 
-    });
+
+            // Create result row
+
+            const row =
+                document.createElement("div");
+
+
+            row.className =
+                "ingredient";
+
+
+            // Add ingredient information
+
+            row.innerHTML = `
+
+                <span class="ingredient-name">
+                    ${ingredient.name}
+                </span>
+
+                <span class="ingredient-amount">
+                    ${formatAmount(requiredAmount)}
+                    ${ingredient.unit}
+                </span>
+
+            `;
+
+
+            // Add row to results
+
+            results.appendChild(row);
+
+        }
+    );
 
 }
 
 
+
+// ========================================
+// FORMAT NUMBERS
+// ========================================
+
 function formatAmount(amount) {
 
-    if (Number.isInteger(amount)) {
+
+    // Whole number
+
+    if (
+        Number.isInteger(amount)
+    ) {
 
         return amount;
 
     }
 
-    return parseFloat(amount.toFixed(2));
+
+    // Decimal number
+
+    return parseFloat(
+        amount.toFixed(2)
+    );
 
 }
 
 
-// Calculate 1 kg automatically when the page opens
+
+// ========================================
+// CALCULATE WHEN PAGE OPENS
+// ========================================
+
 calculateRecipe();
