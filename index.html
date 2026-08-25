@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Recipe Calculator</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="style.css">
 </head>
 
 <body>
@@ -13,22 +19,40 @@
 
         <header>
             <h1>Recipe Calculator</h1>
-            <p>Calculate ingredients based on kg</p>
+            <p>Calculate ingredients based on quantity</p>
         </header>
+
 
         <main>
 
+            <!-- Recipe Selection -->
             <div class="card">
 
-                <label for="recipe">Select Recipe</label>
+                <label for="recipe">
+                    Select Recipe
+                </label>
 
-                <select id="recipe">
-                    <option value="chickenCurry">Chicken Curry</option>
+                <select id="recipe"
+                        onchange="calculateRecipe()">
+
+                    <option value="kafta">
+                        Kafta
+                    </option>
+
+                    <option value="mohammara">
+                        Mohammara
+                    </option>
+
                 </select>
 
-                <label for="quantity">How many kg?</label>
+
+                <label for="quantity">
+                    How many kg?
+                </label>
+
 
                 <div class="quantity-box">
+
                     <input
                         type="number"
                         id="quantity"
@@ -36,9 +60,13 @@
                         min="0.01"
                         step="0.01"
                         value="1"
+                        oninput="calculateRecipe()"
                     >
+
                     <span>kg</span>
+
                 </div>
+
 
                 <button onclick="calculateRecipe()">
                     Calculate
@@ -47,9 +75,12 @@
             </div>
 
 
+            <!-- Results -->
             <div class="card results-card">
 
-                <h2>Ingredients Required</h2>
+                <h2>
+                    Ingredients Required
+                </h2>
 
                 <p id="recipeDescription"></p>
 
@@ -59,13 +90,16 @@
 
         </main>
 
+
         <footer>
             Recipe Calculator
         </footer>
 
     </div>
 
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
