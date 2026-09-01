@@ -1,346 +1,303 @@
-/*
-========================================
-RECIPE DATA
-========================================
+* {
+    box-sizing: border-box;
 
-All ingredient quantities are based on 1 kg.
+    margin: 0;
 
-For example:
+    padding: 0;
+}
 
-If Salt = 15 g
 
-1 kg  = 15 g
-2 kg  = 30 g
-5 kg  = 75 g
-10 kg = 150 g
-*/
+body {
 
+    font-family: Arial, sans-serif;
 
-const recipes = {
+    background: #f3f4f6;
 
+    color: #222;
 
-    // ========================================
-    // KAFTA
-    // Base = 1 kg Kafta
-    // ========================================
-
-    kafta: {
-
-        name: "Kafta",
-
-        description:
-            "Ingredients based on 1 kg of Kafta",
-
-        ingredients: [
-
-            {
-                name: "Onion",
-
-                amount: 160,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Parsley",
-
-                amount: 50,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Salt",
-
-                amount: 15,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Black Pepper & 5 Spices",
-
-                amount: 2,
-
-                unit: "g"
-            }
-
-        ]
-
-    },
-
-
-    // ========================================
-    // MOHAMMARA
-    // Base = 1 kg Roasted Bell Pepper
-    // ========================================
-
-    mohammara: {
-
-        name: "Mohammara",
-
-        description:
-            "Ingredients based on 1 kg of Roasted Bell Pepper",
-
-        ingredients: [
-
-            {
-                name: "Roasted Bell Pepper",
-
-                amount: 1000,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Walnut",
-
-                amount: 150,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Bread Crumbs",
-
-                amount: 300,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Olive Oil",
-
-                amount: 85,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Salt",
-
-                amount: 15,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Pepper Paste",
-
-                amount: 250,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Chilli Powder",
-
-                amount: 5,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Roasted Pepper Juice",
-
-                amount: 250,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Molasses",
-
-                amount: 25,
-
-                unit: "g"
-            },
-
-
-            {
-                name: "Chopped Walnut",
-
-                amount: 100,
-
-                unit: "g"
-            }
-
-        ]
-
-    }
-
-};
-
-
-
-// ========================================
-// CALCULATE RECIPE
-// ========================================
-
-function calculateRecipe() {
-
-
-    // Get selected recipe
-
-    const recipeId =
-        document.getElementById("recipe").value;
-
-
-    // Get quantity
-
-    const quantity =
-        parseFloat(
-            document.getElementById("quantity").value
-        );
-
-
-    // Get HTML elements
-
-    const results =
-        document.getElementById("results");
-
-
-    const description =
-        document.getElementById(
-            "recipeDescription"
-        );
-
-
-    // Clear old results
-
-    results.innerHTML = "";
-
-
-    // Check quantity
-
-    if (
-        isNaN(quantity) ||
-        quantity <= 0
-    ) {
-
-        description.textContent =
-            "Please enter a valid quantity.";
-
-        return;
-
-    }
-
-
-    // Get selected recipe
-
-    const recipe =
-        recipes[recipeId];
-
-
-    // Show recipe information
-
-    description.textContent =
-        `${recipe.name} - ${quantity} kg`;
-
-
-    // Calculate each ingredient
-
-    recipe.ingredients.forEach(
-        ingredient => {
-
-
-            /*
-            Formula:
-
-            Amount per 1 kg × required kg
-
-            Example:
-
-            Salt = 15 g per kg
-
-            5 kg:
-
-            15 × 5 = 75 g
-            */
-
-
-            const requiredAmount =
-                ingredient.amount * quantity;
-
-
-            // Create result row
-
-            const row =
-                document.createElement("div");
-
-
-            row.className =
-                "ingredient";
-
-
-            // Add ingredient information
-
-            row.innerHTML = `
-
-                <span class="ingredient-name">
-                    ${ingredient.name}
-                </span>
-
-                <span class="ingredient-amount">
-                    ${formatAmount(requiredAmount)}
-                    ${ingredient.unit}
-                </span>
-
-            `;
-
-
-            // Add row to results
-
-            results.appendChild(row);
-
-        }
-    );
+    min-height: 100vh;
 
 }
 
 
+.app {
 
-// ========================================
-// FORMAT NUMBERS
-// ========================================
+    max-width: 600px;
 
-function formatAmount(amount) {
+    margin: auto;
 
-
-    // Whole number
-
-    if (
-        Number.isInteger(amount)
-    ) {
-
-        return amount;
-
-    }
-
-
-    // Decimal number
-
-    return parseFloat(
-        amount.toFixed(2)
-    );
+    min-height: 100vh;
 
 }
 
 
+header {
 
-// ========================================
-// CALCULATE WHEN PAGE OPENS
-// ========================================
+    background: #2563eb;
 
-calculateRecipe();
+    color: white;
+
+    padding: 25px 20px;
+
+    text-align: center;
+
+}
+
+
+header h1 {
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+
+}
+
+
+header p {
+
+    font-size: 15px;
+
+    opacity: 0.9;
+
+}
+
+
+main {
+
+    padding: 20px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.08);
+
+}
+
+
+label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+    margin-top: 15px;
+
+}
+
+
+label:first-child {
+
+    margin-top: 0;
+
+}
+
+
+select,
+input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 17px;
+
+    background: white;
+
+}
+
+
+select {
+
+    cursor: pointer;
+
+}
+
+
+.quantity-box {
+
+    position: relative;
+
+}
+
+
+.quantity-box input {
+
+    padding-right: 50px;
+
+}
+
+
+.quantity-box span {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #555;
+
+    font-weight: bold;
+
+}
+
+
+button {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+button:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+.results-card h2 {
+
+    margin-bottom: 8px;
+
+}
+
+
+#recipeDescription {
+
+    color: #666;
+
+    margin-bottom: 15px;
+
+    font-size: 14px;
+
+}
+
+
+.ingredient {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 14px 5px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    gap: 15px;
+
+}
+
+
+.ingredient:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.ingredient-name {
+
+    font-weight: 500;
+
+    flex: 1;
+
+}
+
+
+.ingredient-amount {
+
+    font-weight: bold;
+
+    color: #2563eb;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+footer {
+
+    text-align: center;
+
+    color: #777;
+
+    padding: 20px;
+
+    font-size: 13px;
+
+}
+
+
+@media (max-width: 400px) {
+
+
+    header h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    main {
+
+        padding: 12px;
+
+    }
+
+
+    .card {
+
+        padding: 16px;
+
+    }
+
+
+    .ingredient {
+
+        font-size: 14px;
+
+    }
+
+}
